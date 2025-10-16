@@ -83,8 +83,8 @@ class ModelData {
             landmarksById[landmark.id] = landmark
         }
 
-        if let fujiLandmark = landmarksById[1016] {
-            featuredLandmark = fujiLandmark
+        if let saharaLandmark = landmarksById[1001] {
+            featuredLandmark = saharaLandmark
         }
     }
     
