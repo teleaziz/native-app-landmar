@@ -13,15 +13,28 @@ import SwiftUI
 
 /// A view modifer that stretches content when the containing geometry offset changes.
 private struct FlexibleHeaderContentModifier: ViewModifier {
-    @Environment(ModelData.self) private var modelData
+    @Environment(\.windowSize) private var windowSize
     @Environment(FlexibleHeaderGeometry.self) private var geometry
 
     func body(content: Content) -> some View {
-        let height = (modelData.windowSize.height / 2) - geometry.offset
+        let height = (windowSize.height / 2) - geometry.offset
         content
             .frame(height: height)
             .padding(.bottom, geometry.offset)
             .offset(y: geometry.offset)
+    }
+}
+
+// MARK: - Environment Key for Window Size
+
+private struct WindowSizeKey: EnvironmentKey {
+    static let defaultValue: CGSize = .zero
+}
+
+extension EnvironmentValues {
+    var windowSize: CGSize {
+        get { self[WindowSizeKey.self] }
+        set { self[WindowSizeKey.self] = newValue }
     }
 }
 
