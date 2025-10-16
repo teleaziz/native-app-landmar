@@ -10,11 +10,12 @@ struct MemesSplitView: View {
 
     var body: some View {
         @Bindable var memeData = memeData
-        
+
         NavigationStack {
             MemesView()
                 .navigationTitle("Memes")
                 .navigationBarTitleDisplayMode(.large)
+                .environment(\.windowSize, memeData.windowSize)
         }
     }
 }
